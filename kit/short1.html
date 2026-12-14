@@ -1,0 +1,223 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:SG;src:url(fonts/space-grotesk-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:SG;src:url(fonts/space-grotesk-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:JM;src:url(fonts/jetbrains-mono-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:JM;src:url(fonts/jetbrains-mono-latin-700-normal.woff2);font-weight:700}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#0B1020}
+#stage{position:absolute;inset:0;overflow:hidden;font-family:SG,sans-serif;color:#fff}
+#bg{position:absolute;inset:0;background-color:#0B1020;
+ background-image:linear-gradient(#141C33 1px,transparent 1px),linear-gradient(90deg,#141C33 1px,transparent 1px);background-size:72px 72px}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 45%,rgba(3,6,14,.85) 100%)}
+#amb{position:absolute;inset:0}
+.sc{position:absolute;inset:0;transform-origin:50% 45%;display:none}
+.abs{position:absolute}
+.mono{font-family:JM,monospace}
+.tag{font-family:JM;font-weight:700;font-size:34px;letter-spacing:5px}
+.h{font-weight:700;line-height:1.02;letter-spacing:-1px}
+.expl{position:absolute;left:80px;right:80px;top:1270px;padding:30px 36px;border-radius:24px;background:rgba(17,26,48,.88);border:2px solid #24314F;font-size:46px;font-weight:500;line-height:1.28;color:#D6DEEE}
+.expl b{color:#fff}
+.card{background:rgba(17,26,48,.92);border:2px solid #2A3A60;border-radius:22px}
+.chip{display:inline-block;padding:10px 22px;border-radius:40px;font-family:JM;font-weight:700;font-size:32px;margin:0 8px}
+#brand{position:absolute;left:80px;top:110px;font-family:JM;font-weight:700;font-size:30px;letter-spacing:4px;color:#7A8DB5}
+#brand span{color:#22D3EE}
+#prog{position:absolute;left:0;top:0;height:8px;background:#22D3EE}
+</style></head>
+<body><div id="stage"><div id="bg"></div><div id="amb"></div><div id="vig"></div><div id="scenes"></div>
+<div id="brand"><span>{B}</span> BYTE DECODED</div><div id="prog"></div></div>
+<script>
+const C={cy:'#22D3EE',am:'#F59E0B',rd:'#FF4D5E',gr:'#3FF08A',dim:'#7A8DB5',tx:'#D6DEEE'};
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const seg=(t,a,b)=>clamp((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3);
+const eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const eback=x=>{const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const GL='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&';
+function scramble(s,p,t){let o='';const n=s.length;for(let i=0;i<n;i++){const ch=s[i];if(ch===' '||ch==='\n'){o+=ch;continue}
+ if(i/n<p)o+=ch;else{const r=mulberry(i*97+Math.floor(t*24))();o+=GL[Math.floor(r*GL.length)]}}return o}
+const typ=(s,p)=>s.slice(0,Math.floor(s.length*clamp(p)));
+const $=(n,q)=>n.querySelector(q);
+function pop(el,p){if(!el)return;const e=p>=1?1:eback(clamp(p));el.style.opacity=clamp(p*3);el.style.transform=`scale(${.6+.4*e})`}
+function up(el,p,d=40){if(!el)return;const e=eo(clamp(p));el.style.opacity=e;el.style.transform=`translateY(${(1-e)*d}px)`}
+
+const S=[];const root=document.getElementById('scenes');
+function scene(a,b,html,draw,o={}){const n=document.createElement('div');n.className='sc';n.innerHTML=html;root.appendChild(n);S.push({a,b,n,draw,o})}
+const TOTAL=53;
+
+/* ---------- S1 HOOK 0-3.6 ---------- */
+scene(0,3.6,`
+<div class="abs tag" style="left:80px;top:300px;color:${C.rd}" id="t">● BREACH BREAKDOWN</div>
+<div class="abs h" style="left:80px;right:60px;top:380px;font-size:112px">
+ <div id="l1">Russian state</div><div id="l2">hackers read</div>
+ <div id="l3"><span style="color:${C.cy}">Microsoft's</span> own</div><div id="l4">executives' <span style="color:${C.rd}">emails.</span></div></div>
+<svg class="abs" style="left:290px;top:930px" width="500" height="320" viewBox="0 0 500 320" aria-hidden="true">
+ <circle id="ring" cx="250" cy="160" r="120" fill="none" stroke="${C.rd}" stroke-width="4"/>
+ <rect x="150" y="95" width="200" height="130" rx="14" fill="#111A30" stroke="#fff" stroke-width="6"/>
+ <path d="M150 105 L250 175 L350 105" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>
+ <circle cx="340" cy="100" r="34" fill="${C.rd}"/><path d="M340 82 v22 M340 114 v4" stroke="#fff" stroke-width="8" stroke-linecap="round"/></svg>
+<div class="abs h" id="sub" style="left:80px;right:80px;top:1300px;font-size:72px;color:${C.am};text-align:center">One password. No MFA.</div>
+`,(t,n)=>{
+ ['l1','l2','l3','l4'].forEach((id,i)=>up($(n,'#'+id),i?seg(t,i*.25,i*.25+.35):1,60));
+ const r=$(n,'#ring');const k=(t*1.4)%1;r.setAttribute('r',110+k*110);r.style.opacity=1-k;
+ pop($(n,'#sub'),seg(t,1.5,1.9));
+ $(n,'#t').style.opacity=.5+.5*Math.round((Math.sin(t*12)+1)/2);
+},{push:.05,noFadeIn:true,amb:'rd'});
+
+/* ---------- S2 WHO 3.6-9.2 ---------- */
+scene(3.6,9.2,`
+<div class="abs tag" style="left:80px;top:300px;color:${C.cy}">WHO DID IT</div>
+<div class="abs h mono" id="nm" style="left:80px;top:380px;font-size:130px;white-space:pre;letter-spacing:2px">MIDNIGHT
+BLIZZARD</div>
+<div class="abs" style="left:72px;top:690px" id="chips">
+ <span class="chip" style="background:#1B2440;color:${C.cy}">APT29</span><span class="chip" style="background:#1B2440;color:${C.cy}">COZY BEAR</span><span class="chip" style="background:#1B2440;color:${C.cy}">NOBELIUM</span></div>
+<div class="abs card" id="c1" style="left:80px;right:80px;top:820px;padding:34px 40px">
+ <div class="tag" style="color:${C.rd};font-size:30px">STATE-SPONSORED</div>
+ <div style="font-size:54px;font-weight:700;margin-top:10px">A Russian government-backed hacking group</div></div>
+<div class="abs card" id="c2" style="left:80px;right:80px;top:1060px;padding:28px 40px;font-size:44px;color:${C.tx}">
+ Same crew behind the <b style="color:#fff">SolarWinds</b> hack in 2020</div>
+<div class="expl" id="ex" style="top:1290px">Think of them as professional spies. Their job isn't money. It's <b>secrets</b>.</div>
+`,(t,n)=>{
+ $(n,'#nm').textContent=scramble('MIDNIGHT\nBLIZZARD',seg(t,.2,1.5),t);
+ const cs=n.querySelectorAll('.chip');cs.forEach((c,i)=>pop(c,seg(t,1.5+i*.18,1.8+i*.18)));
+ up($(n,'#c1'),seg(t,2.2,2.7));up($(n,'#c2'),seg(t,2.9,3.4));up($(n,'#ex'),seg(t,3.6,4.1));
+},{push:.04});
+
+/* ---------- S3 SPRAY 9.2-16.4 ---------- */
+let tiles='';for(let i=0;i<12;i++){const x=110+(i%4)*220,y=760+Math.floor(i/4)*150;
+ tiles+=`<div class="abs tile" style="left:${x}px;top:${y}px;width:190px;height:120px;border-radius:16px;border:2px solid #2A3A60;background:#111A30;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:JM;font-size:24px;color:${C.dim}">
+ <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span class="st">user${String(i+1).padStart(2,'0')}</span></div>`}
+scene(9.2,16.4,`
+<div class="abs tag" style="left:80px;top:300px;color:${C.am}">STEP 1 · PASSWORD SPRAY</div>
+<div class="abs h" style="left:80px;right:80px;top:370px;font-size:76px">Try a few common passwords on many accounts</div>
+<div class="abs mono" id="pw" style="left:80px;right:80px;top:660px;text-align:center;font-size:48px;font-weight:700;color:${C.am}"></div>
+${tiles}
+<div class="abs chip" id="date" style="left:80px;top:1205px;margin:0;background:#2A1A08;color:${C.am}">NOV 2023</div>
+<div class="expl" id="ex">They went <b>slow and quiet</b>, just a few tries per account, so no lockouts and no alarms. Then one hit: an old <b style="color:${C.rd}">test account with no MFA</b>.</div>
+`,(t,n)=>{
+ const pws=['Summer2023!','Welcome1','Password123','Winter2023!'];
+ const k=Math.min(3,Math.floor(seg(t,.6,4.6)*4));$(n,'#pw').textContent='trying: "'+pws[k]+'"';
+ const ts=n.querySelectorAll('.tile');
+ ts.forEach((el,i)=>{const hitT=.8+((i*5)%12)*.3;const p=seg(t,hitT,hitT+.25);const win=i===6&&t>4.6;
+  if(win){el.style.borderColor=C.rd;el.style.background='#3A0E16';el.style.color='#fff';el.querySelector('.st').textContent='TEST · NO MFA';const s=1+.08*Math.sin(t*10);el.style.transform=`scale(${s})`;el.style.boxShadow=`0 0 40px ${C.rd}`}
+  else{el.style.transform='none';el.style.boxShadow='none';el.style.background='#111A30';
+   if(p>0&&p<1){el.style.borderColor=C.am;el.style.color=C.am}else{el.style.borderColor='#2A3A60';el.style.color=C.dim}
+   el.querySelector('.st').textContent=(p>=1&&t<4.6)?'✗ no':'user'+String(i+1).padStart(2,'0')}});
+ pop($(n,'#date'),seg(t,.4,.8));up($(n,'#ex'),seg(t,4.8,5.3));
+},{push:.04});
+
+/* ---------- S4 FORGOTTEN APP 16.4-23.6 ---------- */
+scene(16.4,23.6,`
+<div class="abs tag" style="left:80px;top:300px;color:${C.am}">STEP 2 · THE FORGOTTEN APP</div>
+<div class="abs card" id="b1" style="left:140px;right:140px;top:420px;height:150px;display:flex;align-items:center;justify-content:center;flex-direction:column">
+ <div class="tag" style="color:${C.dim};font-size:28px">TEST ENVIRONMENT</div><div style="font-size:46px;font-weight:700;margin-top:6px">Old test tenant</div></div>
+<div class="abs card" id="b2" style="left:240px;right:240px;top:690px;height:170px;display:flex;align-items:center;justify-content:center;gap:24px;border-color:${C.am}">
+ <svg width="70" height="70" viewBox="0 0 24 24" fill="none" stroke="${C.am}" stroke-width="2" aria-hidden="true"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/></svg>
+ <div><div style="font-size:42px;font-weight:700">Legacy OAuth app</div><div class="mono" style="font-size:28px;color:${C.am}">ELEVATED ACCESS</div></div></div>
+<div class="abs card" id="b3" style="left:80px;right:80px;top:980px;height:190px;display:flex;align-items:center;justify-content:center;flex-direction:column">
+ <div class="tag" id="b3t" style="color:${C.cy};font-size:28px">PRODUCTION</div><div style="font-size:50px;font-weight:700;margin-top:6px">Microsoft corporate tenant</div></div>
+<svg class="abs" style="left:0;top:0" width="1080" height="1920" aria-hidden="true">
+ <path id="w" d="M540 570 V690 M540 860 V980" stroke="${C.am}" stroke-width="6" fill="none" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+ <circle id="p1" r="12" fill="#fff"/></svg>
+<div class="expl" id="ex">An old test app <b>nobody cleaned up</b> still had powerful permissions inside the <b>real</b> company. Like a spare key left under the mat for years.</div>
+`,(t,n)=>{
+ up($(n,'#b1'),seg(t,.1,.5));up($(n,'#b2'),seg(t,.7,1.1));up($(n,'#b3'),seg(t,1.3,1.7));
+ $(n,'#w').setAttribute('stroke-dashoffset',1-seg(t,1.8,2.8));
+ const pp=((t-2.8)*.8)%1;const p1=$(n,'#p1');
+ if(t>2.8){const y=pp<.5?570+pp*2*120:860+(pp-.5)*2*120;p1.setAttribute('cx',540);p1.setAttribute('cy',y);p1.style.opacity=1}else p1.style.opacity=0;
+ const hot=t>3.2;$(n,'#b3').style.borderColor=hot?C.rd:'#2A3A60';$(n,'#b3').style.boxShadow=hot?`0 0 ${30+15*Math.sin(t*8)}px ${C.rd}`:'none';
+ $(n,'#b3t').textContent=hot?'DOOR OPEN':'PRODUCTION';$(n,'#b3t').style.color=hot?C.rd:C.cy;
+ up($(n,'#ex'),seg(t,3.4,3.9));
+},{push:.04});
+
+/* ---------- S5 KEYS 23.6-30.4 ---------- */
+const TERM=`> create app   "mail-reader"\n> create user  "svc-admin"\n> grant  Exchange Online\n         full_access_as_app\n✓ granted`;
+scene(23.6,30.4,`
+<div class="abs tag" style="left:80px;top:300px;color:${C.am}">STEP 3 · KEYS TO EVERY MAILBOX</div>
+<div class="abs card" style="left:80px;right:80px;top:390px;padding:0;overflow:hidden;background:#070B16">
+ <div style="height:56px;background:#141C33;display:flex;align-items:center;gap:12px;padding-left:24px">
+  <i style="width:18px;height:18px;border-radius:50%;background:${C.rd}"></i><i style="width:18px;height:18px;border-radius:50%;background:${C.am}"></i><i style="width:18px;height:18px;border-radius:50%;background:${C.gr}"></i>
+  <span class="mono" style="font-size:24px;color:${C.dim};margin-left:12px">illustration</span></div>
+ <pre id="term" class="mono" style="margin:0;padding:30px 34px;font-size:40px;line-height:1.5;color:${C.tx};height:390px;white-space:pre"></pre></div>
+<div class="abs h" id="slam" style="left:0;right:0;top:1010px;text-align:center;font-size:104px;color:${C.rd}">= READ ANY<br>MAILBOX</div>
+<div class="expl" id="ex" style="top:1300px">With the app's power they made <b>new malicious apps</b> and gave one a permission that can open <b>any mailbox</b> in the company.</div>
+`,(t,n)=>{
+ const s=typ(TERM,seg(t,.3,3.0));const cur=(Math.floor(t*2.5)%2)?'█':' ';
+ $(n,'#term').innerHTML=s.replace(/✓ granted/,`<span style="color:${C.gr}">✓ granted</span>`).replace(/full_access_as_app/,`<span style="color:${C.am}">full_access_as_app</span>`)+(t<3.2?cur:'');
+ pop($(n,'#slam'),seg(t,3.3,3.7));up($(n,'#ex'),seg(t,3.9,4.4));
+},{push:.04});
+
+/* ---------- S6 IMPACT 30.4-36.6 ---------- */
+const MB=['SENIOR\nLEADERSHIP','CYBER\nSECURITY','LEGAL'];
+scene(30.4,36.6,`
+<div class="abs tag" style="left:80px;top:300px;color:${C.rd}">THE IMPACT</div>
+<div class="abs h" style="left:80px;right:80px;top:370px;font-size:76px">Emails and attachments stolen</div>
+${MB.map((m,i)=>`<div class="abs card mb" style="left:${80+i*315}px;top:600px;width:290px;height:330px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px">
+ <svg width="120" height="90" viewBox="0 0 120 90" aria-hidden="true"><rect x="4" y="4" width="112" height="82" rx="10" fill="none" stroke="currentColor" stroke-width="6"/><path class="flap" d="M4 10 L60 52 L116 10" fill="none" stroke="currentColor" stroke-width="6"/></svg>
+ <div class="mono" style="font-size:30px;font-weight:700;text-align:center;white-space:pre-line">${m}</div></div>`).join('')}
+<div class="abs card" id="q" style="left:80px;right:80px;top:1010px;padding:36px 40px;border-color:${C.am}">
+ <div style="font-size:52px;font-weight:700;line-height:1.2">Their real target? What Microsoft knew about <span style="color:${C.am}">them</span>.</div></div>
+<div class="expl" id="ex" style="top:1300px">Spies spying on the <b>spy-hunters</b>: they read the inboxes of the very teams investigating them.</div>
+`,(t,n)=>{
+ n.querySelectorAll('.mb').forEach((el,i)=>{const p=seg(t,.3+i*.35,.7+i*.35);up(el,p);const on=t>.9+i*.35;
+  el.style.color=on?C.rd:C.tx;el.style.borderColor=on?C.rd:'#2A3A60';el.style.boxShadow=on?`0 0 28px ${C.rd}66`:'none'});
+ up($(n,'#q'),seg(t,2.2,2.7));up($(n,'#ex'),seg(t,3.2,3.7));
+},{push:.04,amb:'rd'});
+
+/* ---------- S7 RESPONSE 36.6-43.4 ---------- */
+const TL=[['JAN 12, 2024','Microsoft security team detects the attack',C.cy],['JAN 13','Attack disrupted, access shut down',C.gr],['JAN 19','Publicly disclosed in an SEC filing',C.cy],['MAR 8','Stolen info used to reach some source code',C.am]];
+scene(36.6,43.4,`
+<div class="abs tag" style="left:80px;top:300px;color:${C.gr}">HOW MICROSOFT RESPONDED</div>
+<svg class="abs" style="left:0;top:0" width="1080" height="1920" aria-hidden="true"><path id="ln" d="M130 430 V1060" stroke="#2A3A60" stroke-width="6" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg>
+${TL.map((r,i)=>`<div class="abs tl" style="left:104px;top:${410+i*205}px;display:flex;gap:40px;align-items:flex-start">
+ <div style="width:52px;height:52px;border-radius:50%;background:${r[2]};flex:none;box-shadow:0 0 20px ${r[2]}"></div>
+ <div><div class="mono" style="font-size:34px;font-weight:700;color:${r[2]}">${r[0]}</div><div style="font-size:44px;font-weight:500;margin-top:6px;width:800px">${r[1]}</div></div></div>`).join('')}
+<div class="expl" id="ex" style="top:1290px">Microsoft says <b>no customer-facing systems</b> were compromised, and the root cause was a misconfigured legacy account, <b>not a bug</b> in its products.</div>
+`,(t,n)=>{
+ $(n,'#ln').setAttribute('stroke-dashoffset',1-seg(t,.2,3.2));
+ n.querySelectorAll('.tl').forEach((el,i)=>up(el,seg(t,.3+i*.75,.7+i*.75),30));
+ up($(n,'#ex'),seg(t,3.6,4.1));
+},{push:.03,amb:'cy'});
+
+/* ---------- S8 LESSONS 43.4-49.4 ---------- */
+const LS=[['MFA on every account','even test and old ones'],['Audit old apps','and the permissions they hold'],["Delete what you don't use",'accounts, apps, keys']];
+scene(43.4,49.4,`
+<div class="abs tag" style="left:80px;top:300px;color:${C.gr}">PROTECT YOUR COMPANY</div>
+<div class="abs h" style="left:80px;right:80px;top:370px;font-size:80px">3 lessons from the breach</div>
+${LS.map((l,i)=>`<div class="abs card ls" style="left:80px;right:80px;top:${560+i*210}px;height:180px;display:flex;align-items:center;gap:34px;padding-left:40px;box-sizing:border-box">
+ <div style="width:96px;height:96px;border-radius:22px;background:#0E2A1C;display:flex;align-items:center;justify-content:center;flex:none"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="${C.gr}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></div>
+ <div><div style="font-size:52px;font-weight:700">${l[0]}</div><div style="font-size:36px;color:${C.dim};margin-top:4px">${l[1]}</div></div></div>`).join('')}
+<div class="expl" id="ex" style="top:1240px">The biggest companies get hacked through the <b>boring stuff</b>. Check yours today.</div>
+`,(t,n)=>{
+ n.querySelectorAll('.ls').forEach((el,i)=>{const p=seg(t,.4+i*.7,.8+i*.7);const e=p>=1?1:eback(p);el.style.opacity=clamp(p*3);el.style.transform=`translateX(${(1-e)*-120}px)`});
+ up($(n,'#ex'),seg(t,2.8,3.3));
+},{push:.03,amb:'gr'});
+
+/* ---------- S9 LOGO 49.4-53 ---------- */
+scene(49.4,53,`
+<div class="abs mono" id="bin" style="left:0;right:0;top:600px;text-align:center;font-size:44px;letter-spacing:8px;color:${C.dim}">01000010</div>
+<div class="abs" id="mk" style="left:0;right:0;top:670px;text-align:center;font-size:300px;font-weight:700;line-height:1"><span style="color:${C.cy}">{</span>B<span style="color:${C.cy}">}</span></div>
+<div class="abs h" id="nmL" style="left:0;right:0;top:1010px;text-align:center;font-size:96px">BYTE <span style="color:${C.cy}">DECODED</span></div>
+<div class="abs" id="tg" style="left:0;right:0;top:1130px;text-align:center;font-size:50px;color:${C.tx}">Tech, decoded weekly.</div>
+<div class="abs" id="fb" style="left:340px;top:1250px;width:400px;height:110px;border-radius:60px;background:${C.cy};color:#0B1020;font-size:52px;font-weight:700;display:flex;align-items:center;justify-content:center">FOLLOW</div>
+`,(t,n)=>{
+ $(n,'#bin').textContent=scramble('01000010',seg(t,0,.8),t);
+ pop($(n,'#mk'),seg(t,.2,.7));up($(n,'#nmL'),seg(t,.7,1.1));up($(n,'#tg'),seg(t,1,1.4));
+ const f=$(n,'#fb');pop(f,seg(t,1.3,1.7));if(t>1.7)f.style.transform=`scale(${1+.04*Math.sin(t*6)})`;
+},{push:.03,noFadeOut:true,amb:'cy'});
+
+const AMB={rd:'radial-gradient(ellipse at 50% 20%,rgba(255,77,94,.22),transparent 60%)',cy:'radial-gradient(ellipse at 50% 20%,rgba(34,211,238,.16),transparent 60%)',gr:'radial-gradient(ellipse at 50% 20%,rgba(63,240,138,.14),transparent 60%)',none:'none'};
+window.render=function(T){
+ let amb='none';
+ for(const s of S){const on=T>=s.a&&T<s.b+.001;s.n.style.display=on?'block':'none';if(!on)continue;
+  const lt=T-s.a,d=s.b-s.a;let op=1;if(!s.o.noFadeIn)op=Math.min(op,seg(lt,0,.35));if(!s.o.noFadeOut)op=Math.min(op,1-seg(lt,d-.35,d));
+  if(T>TOTAL-.6)op=Math.min(op,1-seg(T,TOTAL-.6,TOTAL));
+  s.n.style.opacity=op;s.n.style.transform=`scale(${1+(s.o.push||0)*lt/d})`;
+  try{s.draw(lt,s.n)}catch(e){console.log(e)}
+  if(s.o.amb&&lt>.1)amb=s.o.amb}
+ document.getElementById('amb').style.background=AMB[amb];
+ document.getElementById('prog').style.width=(T/TOTAL*1080)+'px';
+};
+window.TOTAL=TOTAL;
+</script></body></html>

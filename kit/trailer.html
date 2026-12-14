@@ -1,0 +1,132 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:SG;src:url(fonts/space-grotesk-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:SG;src:url(fonts/space-grotesk-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:JM;src:url(fonts/jetbrains-mono-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:JM;src:url(fonts/jetbrains-mono-latin-700-normal.woff2);font-weight:700}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#0B1020}
+#stage{position:absolute;inset:0;overflow:hidden;font-family:SG,sans-serif;color:#fff}
+canvas{position:absolute;inset:0}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 35%,rgba(3,6,14,.9) 100%)}
+.sc{position:absolute;inset:0;display:none;transform-origin:50% 45%}
+.abs{position:absolute}
+.mono{font-family:JM,monospace}
+.c{left:0;right:0;text-align:center}
+</style></head>
+<body><div id="stage"><canvas id="rain" width="1080" height="1920"></canvas><div id="vig"></div><div id="scenes"></div></div>
+<script>
+const C={cy:'#22D3EE',am:'#F59E0B',rd:'#FF4D5E',gr:'#3FF08A',dim:'#7A8DB5',tx:'#D6DEEE'};
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const seg=(t,a,b)=>clamp((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3);
+const eback=x=>{const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function scramble(s,p,t,set='01'){let o='';const n=s.length;for(let i=0;i<n;i++){const ch=s[i];if(ch===' '||ch==='\n'){o+=ch;continue}
+ if(i/n<p)o+=ch;else o+=set[Math.floor(mulberry(i*131+Math.floor(t*24))()*set.length)]}return o}
+const $=(n,q)=>n.querySelector(q);
+function pop(el,p){if(!el)return;const e=p>=1?1:eback(clamp(p));el.style.opacity=clamp(p*3);el.style.transform=`scale(${.6+.4*e})`}
+function up(el,p,d=40){if(!el)return;const e=eo(clamp(p));el.style.opacity=e;el.style.transform=`translateY(${(1-e)*d}px)`}
+const TOTAL=26;
+
+/* binary rain, fully determined by T */
+const cv=document.getElementById('rain'),cx=cv.getContext('2d');
+const COLS=[];{const r=mulberry(42);for(let i=0;i<30;i++)COLS.push({x:18+i*36,sp:160+r()*260,off:r()*1920,len:10+Math.floor(r()*16),seed:Math.floor(r()*1e6)})}
+function rain(T,amt,conv){
+ cx.clearRect(0,0,1080,1920);if(amt<=0)return;
+ cx.font='700 28px JM';cx.textAlign='center';
+ for(const c of COLS){const head=(c.off+T*c.sp)%(1920+c.len*34);
+  for(let k=0;k<c.len;k++){let y=head-k*34;if(y<-30||y>1950)continue;
+   let x=c.x;if(conv>0){x=x+(540-x)*conv*eo(clamp(1-Math.abs(y-820)/900));y=y+(820-y)*conv*.35}
+   const bit=mulberry(c.seed+k*7+Math.floor(T*10+k))()>.5?'1':'0';
+   const a=(k===0?1:(1-k/c.len))*amt;
+   cx.fillStyle=k===0?`rgba(220,250,255,${a})`:`rgba(34,211,238,${a*.55})`;cx.fillText(bit,x,y)}}
+}
+
+const S=[];const root=document.getElementById('scenes');
+function scene(a,b,html,draw,o={}){const n=document.createElement('div');n.className='sc';n.innerHTML=html;root.appendChild(n);S.push({a,b,n,draw,o})}
+
+/* 1: binary decodes to BYTE (0-3.6) */
+scene(0,3.6,`
+<div class="abs c mono" id="b" style="top:700px;font-size:46px;font-weight:700;letter-spacing:4px;color:${C.cy};line-height:1.6;white-space:pre"></div>
+<div class="abs c" id="w" style="top:900px;font-size:200px;font-weight:700;letter-spacing:10px"></div>
+<div class="abs c mono" id="s" style="top:1180px;font-size:40px;color:${C.dim};letter-spacing:6px">EVERYTHING IS 0s AND 1s</div>
+`,(t,n)=>{
+ $(n,'#b').textContent=scramble('01000010 01011001\n01010100 01000101',seg(t,0,1.2)+.0001,t);
+ const p=seg(t,1.3,2.3);$(n,'#w').textContent=p<=0?'':scramble('BYTE',p,t,'01#%&');$(n,'#w').style.opacity=clamp(p*4);
+ up($(n,'#s'),seg(t,.2,.7));
+},{noFadeIn:true,push:.05});
+
+/* 2: logo build (3.6-8) */
+scene(3.6,8,`
+<svg class="abs" style="left:240px;top:420px" width="600" height="600" viewBox="0 0 600 600" aria-hidden="true">
+ <circle cx="300" cy="300" r="270" fill="none" stroke="#1E2A44" stroke-width="3"/>
+ <circle id="arc" cx="300" cy="300" r="270" fill="none" stroke="${C.cy}" stroke-width="6" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" transform="rotate(-90 300 300)"/>
+ <circle id="r2" cx="300" cy="300" r="230" fill="none" stroke="${C.cy}" stroke-width="2" opacity=".3" stroke-dasharray="4 14"/></svg>
+<div class="abs mono c" id="bin" style="top:520px;font-size:40px;letter-spacing:8px;color:${C.dim}">01000010</div>
+<div class="abs c" style="top:580px;font-size:300px;font-weight:700;line-height:1">
+ <span id="lb" style="display:inline-block;color:${C.cy}">{</span><span id="B" style="display:inline-block">B</span><span id="rb" style="display:inline-block;color:${C.cy}">}</span></div>
+<div class="abs c" id="nm" style="top:1100px;font-size:112px;font-weight:700">BYTE <span style="color:${C.cy}">DECODED</span></div>
+<div class="abs c" id="tg" style="top:1240px;font-size:52px;color:${C.tx}">Tech, explained in 60 seconds.</div>
+`,(t,n)=>{
+ $(n,'#arc').setAttribute('stroke-dashoffset',1-eo(seg(t,.1,1.6)));
+ $(n,'#r2').setAttribute('transform',`rotate(${t*25} 300 300)`);
+ const pl=seg(t,.2,.8);const e=pl>=1?1:eback(pl);
+ $(n,'#lb').style.transform=`translateX(${(1-e)*-300}px)`;$(n,'#rb').style.transform=`translateX(${(1-e)*300}px)`;
+ $(n,'#lb').style.opacity=$(n,'#rb').style.opacity=clamp(pl*3);
+ const pb=seg(t,.5,1.4);$(n,'#B').textContent=pb<1?scramble('B',pb*.99,t,'01'):'B';
+ $(n,'#B').style.textShadow=`0 0 ${40*(1-seg(t,1.4,2.4))}px ${C.cy}`;
+ $(n,'#bin').textContent=scramble('01000010',seg(t,.3,1.3),t);
+ up($(n,'#nm'),seg(t,1.6,2.1));up($(n,'#tg'),seg(t,2.3,2.8));
+},{push:.04});
+
+/* 3: topics (8-17.5) */
+const ICON={
+ ai:`<svg width="300" height="300" viewBox="0 0 100 100" fill="none" aria-hidden="true">${[[20,25],[20,50],[20,75],[50,35],[50,65],[80,50]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="6" fill="${C.cy}"/>`).join('')}<path d="M20 25L50 35M20 25L50 65M20 50L50 35M20 50L50 65M20 75L50 35M20 75L50 65M50 35L80 50M50 65L80 50" stroke="${C.cy}" stroke-width="1.5" opacity=".6"/></svg>`,
+ hack:`<svg width="300" height="300" viewBox="0 0 100 100" fill="none" stroke="${C.rd}" stroke-width="4" stroke-linejoin="round" aria-hidden="true"><path d="M50 10 L82 22 V48 C82 70 66 84 50 90 C34 84 18 70 18 48 V22 Z"/><path d="M52 24 L42 48 H56 L46 74" stroke-width="5"/></svg>`,
+ crypto:`<svg width="300" height="300" viewBox="0 0 100 100" fill="none" stroke="${C.am}" stroke-width="3.5" aria-hidden="true"><rect x="8" y="38" width="22" height="22" rx="4"/><rect x="39" y="38" width="22" height="22" rx="4"/><rect x="70" y="38" width="22" height="22" rx="4"/><path d="M30 49 H39 M61 49 H70"/><path d="M19 45v8M50 45v8M81 45v8" stroke-width="2"/></svg>`,
+ chip:`<svg width="300" height="300" viewBox="0 0 100 100" fill="none" stroke="${C.gr}" stroke-width="3.5" aria-hidden="true"><rect x="28" y="28" width="44" height="44" rx="6"/><rect x="40" y="40" width="20" height="20" rx="2"/><path d="M38 28V16M50 28V16M62 28V16M38 72V84M50 72V84M62 72V84M28 38H16M28 50H16M28 62H16M72 38H84M72 50H84M72 62H84"/></svg>`,
+ gear:`<svg width="300" height="300" viewBox="0 0 100 100" fill="none" stroke="${C.cy}" stroke-width="4" aria-hidden="true"><circle cx="50" cy="50" r="14"/>${Array.from({length:8},(_,i)=>`<rect x="45" y="14" width="10" height="14" rx="2" transform="rotate(${i*45} 50 50)"/>`).join('')}<circle cx="50" cy="50" r="27"/></svg>`};
+const TOP=[['ai','AI','What it really does, and what it doesn\'t',C.cy],['hack','HACKS','How the biggest attacks actually happened',C.rd],['crypto','CRYPTO','Blockchain and crypto, minus the hype',C.am],['chip','NEW TECH','The launches that matter, explained simply',C.gr],['gear','HOW IT WORKS','What happens under the hood',C.cy]];
+TOP.forEach((tp,i)=>{const a=8+i*1.9,b=a+1.9;
+ scene(a,b,`
+ <div class="abs mono c" style="top:360px;font-size:34px;font-weight:700;letter-spacing:6px;color:${C.dim}">WE DECODE</div>
+ <div class="abs c" id="ic" style="top:480px">${ICON[tp[0]]}</div>
+ <div class="abs c" id="wd" style="top:860px;font-size:150px;font-weight:700;letter-spacing:2px;color:${tp[3]}"></div>
+ <div class="abs c" id="ln" style="top:1060px;left:110px;right:110px;font-size:54px;font-weight:500;color:${C.tx};line-height:1.25">${tp[2]}</div>
+ <div class="abs mono" style="left:80px;top:1420px;font-size:30px;color:${C.dim};letter-spacing:4px">0${i+1} / 05</div>
+ `,(t,n)=>{
+  pop($(n,'#ic'),seg(t,0,.35));$(n,'#ic').style.filter=`drop-shadow(0 0 ${20+10*Math.sin(t*8)}px ${tp[3]})`;
+  $(n,'#wd').textContent=scramble(tp[1],seg(t,.05,.6),t,'01');
+  up($(n,'#ln'),seg(t,.4,.8));
+ },{push:.06,fin:.18,fout:.18});});
+
+/* 4: promise (17.5-21.8) */
+scene(17.5,21.8,`
+<div class="abs c" id="l1" style="top:620px;font-size:110px;font-weight:700">No hype.</div>
+<div class="abs c" id="l2" style="top:760px;font-size:110px;font-weight:700">No filler.</div>
+<div class="abs c" id="l3" style="top:900px;font-size:110px;font-weight:700">Just the <span style="color:${C.cy}">how.</span></div>
+<div class="abs c mono" id="l4" style="top:1120px;font-size:40px;font-weight:700;letter-spacing:5px;color:${C.am}">NEW SHORTS EVERY FEW DAYS</div>
+`,(t,n)=>{['#l1','#l2','#l3'].forEach((q,i)=>pop($(n,q),seg(t,.1+i*.55,.45+i*.55)));up($(n,'#l4'),seg(t,2,2.4))},{push:.04});
+
+/* 5: end (21.8-26) */
+scene(21.8,26,`
+<div class="abs c" style="top:560px;font-size:280px;font-weight:700;line-height:1"><span style="color:${C.cy}">{</span>B<span style="color:${C.cy}">}</span></div>
+<div class="abs c" style="top:880px;font-size:104px;font-weight:700">BYTE <span style="color:${C.cy}">DECODED</span></div>
+<div class="abs c mono" id="h" style="top:1010px;font-size:44px;color:${C.dim}">@ByteDecoded</div>
+<div class="abs" id="fb" style="left:290px;top:1130px;width:500px;height:120px;border-radius:64px;background:${C.cy};color:#0B1020;font-size:56px;font-weight:700;display:flex;align-items:center;justify-content:center">SUBSCRIBE</div>
+`,(t,n)=>{const f=$(n,'#fb');pop(f,seg(t,.5,.9));if(t>.9)f.style.transform=`scale(${1+.04*Math.sin(t*6)})`},{push:.03,noFadeOut:true});
+
+window.render=function(T){
+ let ra=1,conv=0;
+ if(T>=3.6&&T<8){conv=eo(seg(T,3.6,4.4))*(1-seg(T,5,6));ra=1-.7*seg(T,4.6,5.6)}
+ else if(T>=8&&T<17.5)ra=.35;else if(T>=17.5&&T<21.8)ra=.25;else if(T>=21.8)ra=.45;
+ rain(T,ra*(T>TOTAL-.6?1-seg(T,TOTAL-.6,TOTAL):1),conv);
+ for(const s of S){const on=T>=s.a&&T<s.b+.001;s.n.style.display=on?'block':'none';if(!on)continue;
+  const lt=T-s.a,d=s.b-s.a,fi=s.o.fin||.3,fo=s.o.fout||.3;let op=1;
+  if(!s.o.noFadeIn)op=Math.min(op,seg(lt,0,fi));if(!s.o.noFadeOut)op=Math.min(op,1-seg(lt,d-fo,d));
+  if(T>TOTAL-.6)op=Math.min(op,1-seg(T,TOTAL-.6,TOTAL));
+  s.n.style.opacity=op;s.n.style.transform=`scale(${1+(s.o.push||0)*lt/d})`;
+  try{s.draw(lt,s.n)}catch(e){console.log(e)}}
+};
+</script></body></html>
