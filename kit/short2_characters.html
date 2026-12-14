@@ -1,0 +1,174 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:SG;src:url(fonts/space-grotesk-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:SG;src:url(fonts/space-grotesk-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:JM;src:url(fonts/jetbrains-mono-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:JM;src:url(fonts/jetbrains-mono-latin-700-normal.woff2);font-weight:700}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#0B1020}
+#stage{position:absolute;inset:0;overflow:hidden;font-family:SG,sans-serif;color:#fff}
+#bg{position:absolute;inset:0;background-color:#0B1020;
+ background-image:linear-gradient(#141C33 1px,transparent 1px),linear-gradient(90deg,#141C33 1px,transparent 1px);background-size:72px 72px}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 45%,rgba(3,6,14,.85) 100%)}
+#amb{position:absolute;inset:0}
+.sc{position:absolute;inset:0;transform-origin:50% 45%;display:none}
+.abs{position:absolute}
+.mono{font-family:JM,monospace}
+.tag{font-family:JM;font-weight:700;font-size:34px;letter-spacing:5px}
+.h{font-weight:700;line-height:1.02;letter-spacing:-1px}
+.expl{position:absolute;left:80px;right:80px;top:1270px;padding:30px 36px;border-radius:24px;background:rgba(17,26,48,.88);border:2px solid #24314F;font-size:46px;font-weight:500;line-height:1.28;color:#D6DEEE}
+.expl b{color:#fff}
+.card{background:rgba(17,26,48,.92);border:2px solid #2A3A60;border-radius:22px}
+.chip{display:inline-block;padding:10px 22px;border-radius:40px;font-family:JM;font-weight:700;font-size:32px;margin:0 8px}
+#brand{position:absolute;left:80px;top:110px;font-family:JM;font-weight:700;font-size:30px;letter-spacing:4px;color:#7A8DB5}
+#brand span{color:#22D3EE}
+#prog{position:absolute;left:0;top:0;height:8px;background:#22D3EE}
+</style></head>
+<body><div id="stage"><div id="bg"></div><div id="amb"></div><div id="vig"></div><div id="scenes"></div>
+<div id="brand"><span>{B}</span> BYTE DECODED</div><div id="prog"></div></div>
+<script>
+const C={cy:'#22D3EE',am:'#F59E0B',rd:'#FF4D5E',gr:'#3FF08A',dim:'#7A8DB5',tx:'#D6DEEE'};
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const seg=(t,a,b)=>clamp((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3);
+const eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const eback=x=>{const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const GL='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&';
+function scramble(s,p,t){let o='';const n=s.length;for(let i=0;i<n;i++){const ch=s[i];if(ch===' '||ch==='\n'){o+=ch;continue}
+ if(i/n<p)o+=ch;else{const r=mulberry(i*97+Math.floor(t*24))();o+=GL[Math.floor(r*GL.length)]}}return o}
+const typ=(s,p)=>s.slice(0,Math.floor(s.length*clamp(p)));
+const $=(n,q)=>n.querySelector(q);
+function pop(el,p){if(!el)return;const e=p>=1?1:eback(clamp(p));el.style.opacity=clamp(p*3);el.style.transform=`scale(${.6+.4*e})`}
+function up(el,p,d=40){if(!el)return;const e=eo(clamp(p));el.style.opacity=e;el.style.transform=`translateY(${(1-e)*d}px)`}
+
+const S=[];const root=document.getElementById('scenes');
+function scene(a,b,html,draw,o={}){const n=document.createElement('div');n.className='sc';n.innerHTML=html;root.appendChild(n);S.push({a,b,n,draw,o})}
+const TOTAL=55;
+
+/* ===== Short 2: NemesIIS ===== */
+const CL={jr_alert:33,arch_point:35,arch_brief:31,sec_present:33,sec_type:30};
+function clipCard(id,top,h,role){return `<div class="abs card" style="left:80px;right:80px;top:${top}px;height:${h}px;overflow:hidden;padding:0">
+ <img id="${id}" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 40%">
+ <div class="abs mono" style="left:0;right:0;bottom:0;padding:14px 22px;background:linear-gradient(transparent,rgba(5,9,20,.92));font-size:28px;font-weight:700;letter-spacing:3px;color:${C.cy}">${role}</div></div>`}
+function playClip(img,shot,lt,speed,zoom=.06){if(!img)return;const n=CL[shot];const k=Math.min(n,1+Math.floor(Math.max(0,lt)*24*speed));
+ const src=`frames/${shot}/${String(k).padStart(4,'0')}.jpg`;if(img.getAttribute('src')!==src)img.setAttribute('src',src);img.style.transform=`scale(${1+zoom*clamp(lt/5)})`}
+document.querySelector('#scenes');
+
+/* S1 HOOK 0-4.4 */
+scene(0,4.4,`${clipCard('c1',270,560,'● ALERT · JUNIOR ANALYST ON SHIFT')}
+<div class="abs h" id="l1" style="left:80px;right:70px;top:880px;font-size:86px">An AI hacking tool broke into <span style="color:${C.rd}">81 US government</span> servers</div>
+<div class="abs h" id="l2" style="left:80px;right:80px;top:1180px;font-size:76px;color:${C.am}">in under 13 hours.</div>
+`,(t,n)=>{playClip($(n,'#c1'),'jr_alert',t,.42);
+ $(n,'#l1').style.opacity=1;up($(n,'#l2'),seg(t,1.1,1.5))},{noFadeIn:true,push:.03,amb:'rd'});
+
+/* S2 WHAT 4.4-10.4 */
+scene(4.4,10.4,`
+<div class="abs tag" style="left:80px;top:300px;color:${C.cy}">THE BUG</div>
+<div class="abs h mono" id="nm" style="left:80px;top:370px;font-size:150px;letter-spacing:4px">NEMESIIS</div>
+<div class="abs" style="left:72px;top:560px"><span class="chip" id="k1" style="background:#3A0E16;color:${C.rd}">CVSS 9.8</span><span class="chip" id="k2" style="background:#1B2440;color:${C.cy}">CVE-2026-142748</span></div>
+<div class="abs card" id="c1" style="left:80px;right:80px;top:690px;padding:34px 40px">
+ <div class="tag" style="color:${C.dim};font-size:28px">WHERE</div>
+ <div style="font-size:52px;font-weight:700;margin-top:8px">Microsoft IIS web servers</div>
+ <div style="font-size:38px;color:${C.tx};margin-top:6px">running classic ASP.NET on .NET Framework</div></div>
+<div class="abs card" id="c2" style="left:80px;right:80px;top:960px;padding:30px 40px;display:flex;gap:26px;align-items:center;border-color:${C.rd}">
+ <div class="mono" style="font-size:38px;color:${C.rd};font-weight:700;white-space:nowrap">1 request</div><div style="font-size:40px">→ hacker runs code on your server</div></div>
+<div class="expl" id="ex" style="top:1220px">No password. No click. Like a lock that opens if you knock <b>in exactly the right rhythm</b>.</div>
+`,(t,n)=>{$(n,'#nm').textContent=scramble('NEMESIIS',seg(t,.1,1.2),t);
+ pop($(n,'#k1'),seg(t,1.2,1.5));pop($(n,'#k2'),seg(t,1.4,1.7));up($(n,'#c1'),seg(t,1.9,2.4));up($(n,'#c2'),seg(t,2.6,3.1));up($(n,'#ex'),seg(t,3.4,3.9))},{push:.04});
+
+/* S3 RACE 10.4-17 */
+const RACE=[['DEC 2','Searchlight Cyber and OpenAI report the bug to Microsoft',C.cy],['DEC 8','Microsoft ships the fix (Patch Tuesday)',C.gr],['DEC 9 · 13:24 UTC','First hacker back door planted',C.rd],['DEC 10 · 02:09 UTC','Back doors on 81 government servers',C.rd]];
+scene(10.4,17,`
+<div class="abs tag" style="left:80px;top:300px;color:${C.am}">THE RACE</div>
+<div class="abs h" style="left:80px;right:80px;top:370px;font-size:72px">Patch out. Hackers in. Next day.</div>
+<svg class="abs" style="left:0;top:0" width="1080" height="1920" aria-hidden="true"><path id="ln" d="M130 610 V1150" stroke="#2A3A60" stroke-width="6" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg>
+${RACE.map((r,i)=>`<div class="abs tl" style="left:104px;top:${585+i*178}px;display:flex;gap:40px;align-items:flex-start">
+ <div style="width:52px;height:52px;border-radius:50%;background:${r[2]};flex:none;box-shadow:0 0 20px ${r[2]}"></div>
+ <div><div class="mono" style="font-size:34px;font-weight:700;color:${r[2]}">${r[0]}</div><div style="font-size:42px;font-weight:500;margin-top:4px;width:820px">${r[1]}</div></div></div>`).join('')}
+<div class="expl" id="ex" style="top:1290px">A public fix is a <b>starting gun</b>: attackers race to hit servers before their owners install the update.</div>
+`,(t,n)=>{$(n,'#ln').setAttribute('stroke-dashoffset',1-seg(t,.3,3.4));
+ n.querySelectorAll('.tl').forEach((el,i)=>up(el,seg(t,.4+i*.8,.8+i*.8),30));up($(n,'#ex'),seg(t,4,4.5))},{push:.03,amb:'rd'});
+
+/* S4 HOW 17-24.5 */
+const STEPS=[['01','Scan','Find IIS servers exposed online'],['02','Exploit','One crafted request runs their code'],['03','Web shell','Plant a hidden back-door page'],['04','Take over','Escalate to SYSTEM: full control']];
+scene(17,24.5,`
+<div class="abs tag" style="left:80px;top:300px;color:${C.am}">HOW THE ATTACK WORKED</div>
+${STEPS.map((s,i)=>`<div class="abs card st" style="left:80px;right:80px;top:${380+i*175}px;height:150px;display:flex;align-items:center;gap:30px;padding-left:36px;box-sizing:border-box">
+ <div class="mono" style="font-size:54px;font-weight:700;color:${i<2?C.am:C.rd};width:80px">${s[0]}</div>
+ <div><div style="font-size:50px;font-weight:700">${s[1]}</div><div style="font-size:36px;color:${C.tx};margin-top:2px">${s[2]}</div></div></div>`).join('')}
+<div class="abs mono" id="sys" style="left:80px;right:80px;top:1090px;text-align:center;font-size:36px;color:${C.rd};font-weight:700">Full SYSTEM control on 31 servers</div>
+<div class="expl" id="ex" style="top:1180px">A <b>web shell</b> is a secret page only the hacker knows about. Open it, and the server does whatever they type.</div>
+`,(t,n)=>{n.querySelectorAll('.st').forEach((el,i)=>{const p=seg(t,.3+i*.6,.7+i*.6);const e=p>=1?1:eback(p);el.style.opacity=clamp(p*3);el.style.transform=`translateX(${(1-e)*-120}px)`;
+  const on=t>.7+i*.6&&t<1.3+i*.6;el.style.boxShadow=on?`0 0 30px ${i<2?C.am:C.rd}`:'none'});
+ up($(n,'#sys'),seg(t,3,3.4));up($(n,'#ex'),seg(t,3.8,4.3))},{push:.03});
+
+/* S5 THE AI 24.5-31.5 */
+scene(24.5,31.5,`${clipCard('c1',270,560,'SENIOR ARCHITECT · BRIEFING THE TEAM')}
+<div class="abs tag" style="left:80px;top:880px;color:${C.cy}">THE WEAPON: AN AI AGENT</div>
+<div class="abs h mono" id="ax" style="left:80px;top:940px;font-size:110px;letter-spacing:6px">ARTEX</div>
+<div class="abs" id="ad" style="left:80px;right:80px;top:1075px;font-size:44px;color:${C.tx};line-height:1.25">Open-source AI pen-testing tool, posted on GitHub in July 2026. It ran about <b style="color:#fff">one attack task per minute</b>, on its own.</div>
+<div class="expl" id="ex" style="top:1290px">Built to help defenders test their systems. Attackers <b>flipped it around</b> to break in automatically.</div>
+`,(t,n)=>{const img=$(n,'#c1');if(t<2.6)playClip(img,'arch_point',t,.55);else playClip(img,'arch_brief',t-2.6,.55,.04);
+ $(n,'#ax').textContent=scramble('ARTEX',seg(t,.3,1.2),t);up($(n,'#ad'),seg(t,1.2,1.7));up($(n,'#ex'),seg(t,3.4,3.9))},{push:.02,amb:'cy'});
+
+/* S6 IMPACT 31.5-37.5 */
+const IMP=[['11','federal servers','10 bodies, incl. federal courts'],['16','state servers','10 state agencies'],['54','local servers','45 local governments, 24 states']];
+scene(31.5,37.5,`
+<div class="abs tag" style="left:80px;top:300px;color:${C.rd}">THE DAMAGE</div>
+${IMP.map((r,i)=>`<div class="abs card im" style="left:80px;right:80px;top:${380+i*170}px;height:145px;display:flex;align-items:center;gap:34px;padding-left:40px;box-sizing:border-box">
+ <div class="mono cnt" style="font-size:84px;font-weight:700;color:${C.rd};width:150px">0</div>
+ <div><div style="font-size:48px;font-weight:700">${r[1]}</div><div style="font-size:34px;color:${C.dim}">${r[2]}</div></div></div>`).join('')}
+<div class="abs" id="nm" style="left:80px;right:80px;top:910px;font-size:40px;color:${C.tx};line-height:1.3">Reuters found <b style="color:#fff">NASA</b>, the <b style="color:#fff">National Park Service</b> and the <b style="color:#fff">Department of Energy</b> among breached domains.</div>
+<div class="abs card" id="mil" style="left:80px;right:80px;top:1100px;padding:24px 36px;border-color:${C.gr};font-size:40px"><span class="mono" style="color:${C.gr};font-weight:700">1,386</span> military servers targeted. <b style="color:${C.gr}">All attempts failed.</b></div>
+`,(t,n)=>{n.querySelectorAll('.im').forEach((el,i)=>{up(el,seg(t,.2+i*.4,.6+i*.4));const v=+IMP[i][0];el.querySelector('.cnt').textContent=Math.round(v*eo(seg(t,.3+i*.4,1.3+i*.4)))});
+ up($(n,'#nm'),seg(t,2,2.5));up($(n,'#mil'),seg(t,3,3.5))},{push:.03,amb:'rd'});
+
+/* S7 WHO 37.5-43.5 */
+scene(37.5,43.5,`
+<div class="abs tag" style="left:80px;top:300px;color:${C.am}">WHO DID IT?</div>
+<div class="abs h" id="q" style="left:80px;right:80px;top:370px;font-size:120px">Unknown.</div>
+<div class="abs card" id="c1" style="left:80px;right:80px;top:560px;padding:32px 40px">
+ <div style="font-size:44px;line-height:1.3">Their notes were partly in <b>Simplified Chinese</b>, but researchers warn that alone <b style="color:${C.am}">doesn't prove who</b> it was.</div></div>
+<div class="abs card" id="c2" style="left:80px;right:80px;top:820px;padding:32px 40px;border-color:${C.cy}">
+ <div class="tag" style="color:${C.cy};font-size:28px">HOW THEY GOT CAUGHT</div>
+ <div style="font-size:46px;font-weight:700;margin-top:10px;line-height:1.25">The hackers left their own working folder open on the internet: logs, targets, everything.</div></div>
+<div class="expl" id="ex" style="top:1200px">The burglars broke into 80 houses, then <b>left their notebook on the doorstep</b>.</div>
+`,(t,n)=>{pop($(n,'#q'),seg(t,.1,.5));up($(n,'#c1'),seg(t,.9,1.4));up($(n,'#c2'),seg(t,2,2.5));up($(n,'#ex'),seg(t,3.4,3.9))},{push:.03});
+
+/* S8 FIX 43.5-50.5 */
+const FIX=['Install the Dec 8 .NET Framework update + Dec 10 IIS fix','Hunt for unknown .aspx / .ashx files in web folders','Rotate ASP.NET machine keys and other secrets','Rebuild any server that had a web shell'];
+scene(43.5,50.5,`${clipCard('c1',270,500,'SECURITY LEAD · RESPONSE PLAN')}
+<div class="abs tag" style="left:80px;top:810px;color:${C.gr}">IF YOU RUN IIS, DO THIS NOW</div>
+${FIX.map((f,i)=>`<div class="abs fx" style="left:80px;right:80px;top:${870+i*115}px;display:flex;gap:26px;align-items:center">
+ <div style="width:72px;height:72px;border-radius:18px;background:#0E2A1C;display:flex;align-items:center;justify-content:center;flex:none"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="${C.gr}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></div>
+ <div style="font-size:40px;font-weight:500;line-height:1.2">${f}</div></div>`).join('')}
+`,(t,n)=>{const img=$(n,'#c1');if(t<2.7)playClip(img,'sec_present',t,.55);else playClip(img,'sec_type',t-2.7,.55,.04);
+ n.querySelectorAll('.fx').forEach((el,i)=>{const p=seg(t,.6+i*.6,1+i*.6);const e=p>=1?1:eback(p);el.style.opacity=clamp(p*3);el.style.transform=`translateX(${(1-e)*-100}px)`})},{push:.02,amb:'gr'});
+
+/* S9 END 50.5-55 */
+scene(50.5,55,`
+<div class="abs c" style="left:0;right:0;top:420px;text-align:center;font-size:250px;font-weight:700;line-height:1" id="mk"><span style="color:${C.cy}">{</span>B<span style="color:${C.cy}">}</span></div>
+<div class="abs h" id="nmL" style="left:0;right:0;top:720px;text-align:center;font-size:96px">BYTE <span style="color:${C.cy}">DECODED</span></div>
+<div class="abs" id="tg" style="left:0;right:0;top:840px;text-align:center;font-size:48px;color:${C.tx}">Tech, explained in 60 seconds.</div>
+<div class="abs" id="team" style="left:0;right:0;top:960px;display:flex;justify-content:center;gap:34px">
+ ${['woman','arch','junior'].map(f=>`<img src="frames/face_${f}.jpg" style="width:170px;height:170px;border-radius:50%;border:4px solid ${C.cy};object-fit:cover">`).join('')}</div>
+<div class="abs" id="fb" style="left:340px;top:1200px;width:400px;height:110px;border-radius:60px;background:${C.cy};color:#0B1020;font-size:52px;font-weight:700;display:flex;align-items:center;justify-content:center">FOLLOW</div>
+`,(t,n)=>{pop($(n,'#mk'),seg(t,.1,.6));up($(n,'#nmL'),seg(t,.5,.9));up($(n,'#tg'),seg(t,.8,1.2));
+ n.querySelectorAll('#team img').forEach((el,i)=>pop(el,seg(t,1+i*.2,1.4+i*.2)));
+ const f=$(n,'#fb');pop(f,seg(t,1.8,2.2));if(t>2.2)f.style.transform=`scale(${1+.04*Math.sin(t*6)})`},{push:.03,noFadeOut:true,amb:'cy'});
+
+const AMB={rd:'radial-gradient(ellipse at 50% 20%,rgba(255,77,94,.22),transparent 60%)',cy:'radial-gradient(ellipse at 50% 20%,rgba(34,211,238,.16),transparent 60%)',gr:'radial-gradient(ellipse at 50% 20%,rgba(63,240,138,.14),transparent 60%)',none:'none'};
+window.render=function(T){
+ let amb='none';
+ for(const s of S){const on=T>=s.a&&T<s.b+.001;s.n.style.display=on?'block':'none';if(!on)continue;
+  const lt=T-s.a,d=s.b-s.a;let op=1;if(!s.o.noFadeIn)op=Math.min(op,seg(lt,0,.35));if(!s.o.noFadeOut)op=Math.min(op,1-seg(lt,d-.35,d));
+  if(T>TOTAL-.6)op=Math.min(op,1-seg(T,TOTAL-.6,TOTAL));
+  s.n.style.opacity=op;s.n.style.transform=`scale(${1+(s.o.push||0)*lt/d})`;
+  try{s.draw(lt,s.n)}catch(e){console.log(e)}
+  if(s.o.amb&&lt>.1)amb=s.o.amb}
+ document.getElementById('amb').style.background=AMB[amb];
+ document.getElementById('prog').style.width=(T/TOTAL*1080)+'px';
+};
+window.TOTAL=TOTAL;
+</script></body></html>
