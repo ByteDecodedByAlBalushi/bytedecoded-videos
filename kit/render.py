@@ -5,7 +5,7 @@ async def main():
     mode=sys.argv[1]
     async with async_playwright() as p:
         b=await p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--allow-file-access-from-files'])
-        pg=await b.new_page(viewport={'width':1080,'height':1920})
+        pg=await b.new_page(viewport={'width':int(os.environ.get('VW',1080)),'height':int(os.environ.get('VH',1920))})
         await pg.goto('file://'+os.path.abspath(HTML)); await pg.evaluate('document.fonts.ready'); await pg.wait_for_timeout(300)
         if mode=='stills':
             for t in sys.argv[2:]:
