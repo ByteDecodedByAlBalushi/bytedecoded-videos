@@ -6,3 +6,4 @@
 - 2026-12-15: DoorDash breach, 273.9M emails and delivery addresses, AI tools used (Nov-Dec 2026)
 - 2026-12-16: Google Gemini agent launch: calls businesses, approvals, prompt injection risk (Dec 2026)
 - 2026-12-16: Oracle24Shell CVE-2026-127507, 24-year-old Oracle Database XML DB flaw, patched Dec 15 (Dec 2026)
+- 2026-12-16: DEEP DIVE (English, Arabic subs): NemesIIS full incident story, 4:20
