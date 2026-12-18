@@ -1,3 +1,14 @@
+# Voiceover (current, from 2026-12-18)
+
+ElevenLabs cloned voices (Haitham's newer clones, he calls them "Haytham Al-Belushi Arabic/English"):
+- Arabic: voice_id gcMpCizR7bjuduqCcVc5 (Omani accent)
+- English: voice_id ANuJaVVGddDIiTxfL1Eh
+Do not use the older clones AK6YcEo7rq9HaZOciPCy (Arabic) or wi84AjS8pM1eoESXcISC (English).
+Model eleven_v4, generations_count 1, one call per narration chunk; word timings from creative_get_flow_run_status.
+Arabic clone reads about 1.9 words per second; light tashkeel on ambiguous words is enough.
+
+# Old Piper notes (no longer used)
+
 # Voiceover setup (tested 2026-12-18)
 
 pip install --break-system-packages piper-tts

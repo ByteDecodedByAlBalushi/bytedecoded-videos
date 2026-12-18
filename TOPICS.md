@@ -9,3 +9,4 @@
 - 2026-12-16: DEEP DIVE (English, Arabic subs): NemesIIS full incident story, 4:20
 - 2026-12-17: WhatsApp blocking outdated iPhones, Coruna and DarkSword iOS exploit kits, Optimizely script attack (Nov-Dec 2026)
 - 2026-12-18: APEXX payment-processor breach (Ryanair/Jet2/Virgin passengers), Arabic voice (Haitham clone)
+- 2026-12-18: LONG (Arabic, English subs, Haitham Arabic clone): How AI Really Thinks Part 1, tokens/embeddings/attention/next token/hallucinations, hook Jais 3 + humain-m3, 9:48
