@@ -5,7 +5,12 @@ ElevenLabs cloned voices (Haitham's newer clones, he calls them "Haytham Al-Belu
 - English: voice_id ANuJaVVGddDIiTxfL1Eh
 Do not use the older clones AK6YcEo7rq9HaZOciPCy (Arabic) or wi84AjS8pM1eoESXcISC (English).
 Model eleven_v4, generations_count 1, one call per narration chunk; word timings from creative_get_flow_run_status.
-Arabic clone reads about 1.9 words per second; light tashkeel on ambiguous words is enough.
+Arabic clone reads about 1.9 words per second (about 1.65 measured on 2026-12-18; budget about 95-100 words for a Short).
+
+Arabic pronunciation and wording rules (Haitham, 2026-12-18):
+- Narration text sent to ElevenLabs: FULL tashkeel on every word, including sukun on hamza (e.g. مَأْجُور) and shadda, so the clone reads exactly what is written.
+- Everything written for viewers (on-screen text, subtitles, titles, descriptions, tags): NO diacritics at all (no shadda, no harakat, no tanween marks).
+- Avoid MSA words that mean something else in Gulf/Omani speech. Example: مأجور (hired) sounds like "may God reward you" in Gulf dialect; use مستأجَر / للإيجار / مرتزقة إلكترونيون instead.
 
 # Old Piper notes (no longer used)
 
