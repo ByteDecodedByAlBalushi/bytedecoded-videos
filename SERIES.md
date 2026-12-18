@@ -10,5 +10,5 @@
   2. 2026-12-19 · Part 2 · How a model learns: training data (and why Arabic data is scarce), pre-training on GPUs, parameters and mixture-of-experts, fine-tuning and human feedback, cost and energy. Cliffhanger: what happens when we give it hands (tools)?
   3. 2026-12-20 · Part 3 · From chatbot to agent: tools, memory, the agent loop, prompt injection and other risks, what it means for jobs and for you.
 - Next: Part 2 (2026-12-19)
-- Published: Part 1 = 009-long-how-ai-thinks-part1-ar.mp4 (YouTube link: pending)
-- Playlist: (to create after Part 1 upload)
+- Published: Part 1 = https://www.youtube.com/watch?v=Lzzy20uF610 (009-long-how-ai-thinks-part1-ar.mp4)
+- Playlist: Windsor has no create-playlist action; Haitham to create "How AI Really Thinks" in YouTube Studio, then add parts with add_video_to_playlist
