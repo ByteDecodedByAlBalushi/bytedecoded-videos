@@ -12,3 +12,4 @@
 - 2026-12-18: LONG (Arabic, English subs, Haitham Arabic clone): How AI Really Thinks Part 1, tokens/embeddings/attention/next token/hallucinations, hook Jais 3 + humain-m3, 9:48
 - 2026-12-18: TA393 hack-for-hire 'slow' phishing of Saudi/UAE ministries, energy and finance (Proofpoint, Dec 2026), Arabic voice (Haitham Arabic clone), short slot A
 - 2026-12-19: LONG (Arabic, English subs, Haitham Arabic clone): How AI Really Thinks Part 2, how a model learns (data, Arabic scarcity, pre-training, MoE, fine-tuning/RLVR, energy, Abu Dhabi AI campus), hook Jais 3, 6:35 (011, made 2026-12-18, publish 2026-12-19)
+- 2026-12-18: OpenAI Skydive, ChatGPT for Mac sees your screen and clicks/types for you (launched Dec 14 2026), Arabic voice (Haitham Arabic clone), short slot B
