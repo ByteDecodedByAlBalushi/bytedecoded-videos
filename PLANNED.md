@@ -3,3 +3,4 @@
 - 2026-12-18 short slot A: TA393 hack-for-hire 'slow' phishing of Saudi/UAE ministries, energy and finance (Proofpoint, Dec 2026), Arabic
 - 2026-12-18 long (weekly run): How AI Really Thinks, Part 2 (Arabic series): how a model learns (data, pre-training, parameters/MoE, fine-tuning/RLHF, cost/energy)
 - 2026-12-18 short slot B: OpenAI Skydive, ChatGPT for Mac now sees your screen and clicks/types for you (Dec 14 2026), Arabic
+- 2026-12-18 short slot C: How passkeys work (FIDO Passkey Index 2026: 7 billion passkeys, 36% of sign-ins), English
