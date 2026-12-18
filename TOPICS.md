@@ -10,3 +10,4 @@
 - 2026-12-17: WhatsApp blocking outdated iPhones, Coruna and DarkSword iOS exploit kits, Optimizely script attack (Nov-Dec 2026)
 - 2026-12-18: APEXX payment-processor breach (Ryanair/Jet2/Virgin passengers), Arabic voice (Haitham clone)
 - 2026-12-18: LONG (Arabic, English subs, Haitham Arabic clone): How AI Really Thinks Part 1, tokens/embeddings/attention/next token/hallucinations, hook Jais 3 + humain-m3, 9:48
+- 2026-12-18: TA393 hack-for-hire 'slow' phishing of Saudi/UAE ministries, energy and finance (Proofpoint, Dec 2026), Arabic voice (Haitham Arabic clone), short slot A
