@@ -33,3 +33,13 @@ Rules
 - One file per line; measure each with ffprobe and time the scenes to the voice.
 - Mix: loudnorm the voice to -16 LUFS, music about 10 dB under it.
 - The Arabic voice speaks slowly (about 2.5 words per second): budget the script length accordingly.
+
+# Pronunciation check (Haitham, 2026-12-19: pronunciation must be perfect in Arabic and English)
+After every ElevenLabs chunk, verify it before building on it:
+- pip install --break-system-packages faster-whisper (use the 'medium' model, int8, cpu_threads=2; decode audio with ffmpeg to 16 kHz float and pass the array, since faster-whisper's own decoder fails here).
+- Transcribe each chunk (language 'ar' or 'en') and compare word by word with the script (strip tashkeel first).
+- Recognizer slips are common (ص/س, ظ/ذ, اصطناعي -> استناعي, numbers as digits). Re-check any doubtful word by transcribing a 4-6 s slice around it (word timings give the position). A word wrong in both the full pass and the slice is treated as mispronounced.
+- Fix by re-generating only that sentence (cheap: one sentence is ~50-80 credits), usually with simpler wording, and splice it in at the sentence boundary.
+- Words the Arabic clone got wrong on 2026-12-19: اِسْتَدْعِ (said "istaj'i"; use شَغِّلْ) and وَالْحَذْفِ after a list (dh swallowed; use وَحَذْفِ الْمَلَفَّاتِ). Doubtful: حَقْنُ الْأَوَامِرِ (m heard as n).
+- Run the check while nothing else heavy runs: medium-model ASR plus 4 render chunks ran out of memory.
+- Do not narrate the check in the video; tell Haitham the result in the approval message.
