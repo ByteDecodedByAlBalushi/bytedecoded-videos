@@ -12,6 +12,21 @@ Arabic pronunciation and wording rules (Haitham, 2026-12-18):
 - Everything written for viewers (on-screen text, subtitles, titles, descriptions, tags): NO diacritics at all (no shadda, no harakat, no tanween marks).
 - Avoid MSA words that mean something else in Gulf/Omani speech. Example: مأجور (hired) sounds like "may God reward you" in Gulf dialect; use مستأجَر / للإيجار / مرتزقة إلكترونيون instead.
 
+## Pronunciation check before every approval (Haitham, 2026-12-19, mandatory)
+Haitham wants every Arabic word checked before he sees the video. Do this every time, for every narration paragraph:
+1. Word check: faster-whisper large-v3 (language ar, word_timestamps) on each paragraph WAV. Every word must match the script.
+   This only proves the WORD is right, not its vowels: on 2026-12-19 it reported كشفتها correctly while the clone said it wrongly.
+2. Vowel check (catches wrong harakat): phoneme recogniser facebook/wav2vec2-xlsr-53-espeak-cv-ft
+   (pip install transformers torch; script kit/phon.py). Write the expected romanisation of each word and compare it
+   with the phonemes, vowel by vowel. Example caught on 2026-12-19: كَشَفَتْهَا expected "kashafat-ha", the clone said
+   "kashaf-ta-ha" (the -at- vowel was dropped).
+3. Fix only the paragraphs with errors: rephrase so the hard word is avoided (do not just resend the same text),
+   generate one take, and run steps 1-2 again on the new take. Keep the clean take.
+4. In the approval message, list every word that was checked and any that are still uncertain, with timestamps.
+Words the clone gets wrong (avoid or rephrase):
+- Past-tense verb + attached object pronoun with sukun before the pronoun, e.g. كَشَفَتْهَا: use كَشَفَتْ ... هٰذِهِ الْحِيلَةَ instead.
+Words to watch (flagged as uncertain once, 2026-12-19): مُزَيَّفَةٌ, يَقْرَأُ, رَسَائِلَكَ.
+
 # Old Piper notes (no longer used)
 
 # Voiceover setup (tested 2026-12-18)
