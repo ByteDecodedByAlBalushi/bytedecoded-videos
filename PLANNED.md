@@ -8,3 +8,4 @@
 - 2026-12-19 short slot A: WhatsApp 'ghost pairing' hijack via fake vote links (Pointe Fisher, Silent Push Dec 17 2026; Dusseldorf/Turkish police warnings), Arabic
 - 2026-12-19 short (daily Short task, 12:38 run): LG Energy Solution cyberattack halts all 15 battery plants worldwide, preemptive shutdown, Dec 6 2026, Arabic
 - 2026-12-19 short slot B: OpenAI GPT-Live-1.2, ChatGPT voice now watches your camera/screen live while it talks (Dec 18 2026), English
+- 2026-12-19 short slot C: How the cloud keeps copies of your data (replicas, zones, regions, async replication) and why one Azure Storage bug (Dec 13-14 2026, ~11 h) still hit an airline and databases, Arabic
