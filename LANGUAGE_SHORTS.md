@@ -3,3 +3,4 @@
 - 2026-12-18: arabic (012-short-openai-skydive-ar.mp4)
 - 2026-12-18: english (013-short-passkeys-how-they-work-en.mp4)
 - 2026-12-19: arabic (015-short-lg-battery-plants-attack-ar.mp4)
+- 2026-12-19: arabic (016-short-whatsapp-ghost-pairing-ar.mp4)
