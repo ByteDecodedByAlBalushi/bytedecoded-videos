@@ -44,7 +44,7 @@ function clipScene(a,b,shot,role,line,o={}){scene(a,b,`<img class="abs" id="im" 
 <div class="abs" style="left:0;right:0;bottom:0;height:420px;background:linear-gradient(transparent,rgba(5,9,20,.92))"></div>
 <div class="abs" id="lt" style="left:120px;bottom:90px;right:400px"><div class="chip" style="background:${o.col||C.cy};color:#0B1020">${role}</div>
 <div class="h" id="ln" style="font-size:54px;margin-top:18px;text-shadow:0 2px 12px #000">${line}</div></div>`,
-(t,n)=>{const sp=o.speed||.4;const k=Math.min(NF[shot],1+Math.floor(t*24*sp));const src=`lf/${shot}/${String(k).padStart(4,'0')}.jpg`;const im=$(n,'#im');
+(t,n)=>{const sp=o.speed||1;const k=Math.min(NF[shot],1+Math.floor(t*24*sp));const src=`lf/${shot}/${String(k).padStart(4,'0')}.jpg`;const im=$(n,'#im');
  if(im.getAttribute('src')!==src)im.setAttribute('src',src);im.style.transform=`scale(${1+.06*t/(b-a)})`;up($(n,'#lt'),seg(t,.3,.8))},{noPush:true,...o})}
 const CH=['The bug','The race','The attack chain','The AI agent','Damage & who','Defend'];
 function chapterCard(a,i,sub){scene(a,a+3,`
@@ -55,7 +55,7 @@ function chapterCard(a,i,sub){scene(a,a+3,`
 (t,n)=>{$(n,'#num').textContent=t<.6?scramble('0'+(i+1),seg(t,0,.6),t):'0'+(i+1);up($(n,'#tt'),seg(t,.3,.8));up($(n,'#sb'),seg(t,.7,1.2))},{chap:i})}
 
 /* ===== COLD OPEN 0-12 ===== */
-clipScene(0,4.6,'jr','JUNIOR ANALYST · NIGHT SHIFT','Something is wrong on a city government server.',{noFadeIn:true,col:C.rd,speed:.32});
+clipScene(0,4.6,'jr','JUNIOR ANALYST · NIGHT SHIFT','Something is wrong on a city government server.',{noFadeIn:true,col:C.rd});
 scene(4.6,12,`
 <div class="abs mono" id="d" style="left:0;right:0;top:250px;text-align:center;font-size:44px;font-weight:700;color:${C.rd};letter-spacing:4px">DEC 9, 2026 · 13:24 UTC</div>
 <div class="abs h" id="l1" style="left:160px;right:160px;top:340px;text-align:center;font-size:84px">A server quietly opens a <span style="color:${C.rd}">hidden back door</span>.</div>
@@ -101,7 +101,7 @@ scene(44,58,`
 
 /* ===== CH2 THE RACE 58-96 ===== */
 chapterCard(58,1,'From patch to break-in in one day');
-clipScene(61,64.5,'host','ON-CALL DBA','"The fix came out. So did the attackers."',{speed:.28});
+clipScene(61,64.5,'host','ON-CALL DBA','"The fix came out. So did the attackers."',{});
 const RC=[['DEC 2','Reported','Searchlight Cyber and OpenAI report the bug to Microsoft',C.cy],['DEC 8','Patched','Microsoft ships the fix on Patch Tuesday',C.gr],['DEC 9','Exploited','Attacks start. CISA adds it to its must-patch list the same day',C.rd],['DEC 10','Second fix','Out-of-band update for a related IIS flaw, CVE-2026-105519',C.am]];
 scene(64.5,96,`
 <div class="abs tag" style="left:120px;top:150px;color:${C.am}">THE RACE</div>
@@ -117,7 +117,7 @@ ${RC.map((r,i)=>`<div class="abs rc" style="left:${150+i*400}px;top:400px;width:
 
 /* ===== CH3 ATTACK CHAIN 96-140 ===== */
 chapterCard(96,2,'Step by step, from first request to full control');
-clipScene(99,102.5,'close','SECURITY TEAM','"Let\'s trace exactly what they did."',{speed:.28,col:C.am});
+clipScene(99,102.5,'close','SECURITY TEAM','"Let\'s trace exactly what they did."',{col:C.am});
 const CHN=[['01','Scan','Find exposed IIS servers'],['02','Exploit','Send the crafted request'],['03','Web shell','Hide a back-door page'],['04','Escalate','EfsPotato / PrintSpoofer'],['05','Control','SYSTEM: the whole box']];
 const TRM=`# illustration of the chain\n> scan   internet  --service IIS\n> send   crafted request  → target\n  code runs inside w3wp.exe\n> write  web shell  (.aspx / .ashx / .q7x)\n> run    potato exploit → NT AUTHORITY\\SYSTEM\n✓ full control`;
 scene(102.5,140,`
@@ -136,7 +136,7 @@ ${CHN.map((c,i)=>`<div class="abs card ch" style="left:${120+i*340}px;top:200px;
 
 /* ===== CH4 THE AI AGENT 140-178 ===== */
 chapterCard(140,3,'The tool that did the hacking');
-clipScene(143,146.5,'brief','SENIOR ARCHITECT · TEAM BRIEFING','"This time, the attacker wasn\'t a person typing."',{speed:.36});
+clipScene(143,146.5,'brief','SENIOR ARCHITECT · TEAM BRIEFING','"This time, the attacker wasn\'t a person typing."',{});
 const LOOP=[['Observe','Scan targets'],['Plan','Pick next step'],['Act','Send exploit'],['Check','Did it work?']];
 scene(146.5,178,`
 <div class="abs tag" style="left:120px;top:150px;color:${C.cy}">THE WEAPON: AN AI AGENT</div>
@@ -157,7 +157,7 @@ ${LOOP.map((l,i)=>{const a=-Math.PI/2+i*Math.PI/2;const x=1380+Math.cos(a)*200-1
 
 /* ===== CH5 DAMAGE & WHO 178-212 ===== */
 chapterCard(178,4,'Who was hit, and who was behind it');
-clipScene(181,184.5,'analyst','IMPACT ANALYST','"Here is what the numbers look like."',{speed:.34,col:C.am});
+clipScene(181,184.5,'analyst','IMPACT ANALYST','"Here is what the numbers look like."',{col:C.am});
 const BR=[['Federal',11,'10 bodies, incl. federal courts'],['State',16,'10 state agencies'],['Local',54,'45 local governments, 24 states']];
 scene(184.5,198,`
 <div class="abs tag" style="left:120px;top:150px;color:${C.rd}">THE DAMAGE</div>
@@ -167,7 +167,7 @@ ${BR.map((b,i)=>`<div class="abs br" style="left:120px;top:${230+i*130}px;width:
 <div class="abs card" id="mil" style="left:120px;top:640px;width:1000px;padding:22px 30px;border-color:${C.gr};font-size:34px"><b class="mono" style="color:${C.gr}">1,386</b> military servers targeted. <b style="color:${C.gr}">Every attempt failed.</b></div>`,
 (t,n)=>{n.querySelectorAll('.br').forEach((el,i)=>{up(el,seg(t,.3+i*.4,.7+i*.4));const p=eo(seg(t,.8+i*.4,2.6+i*.4));el.querySelector('.bar').style.width=(BR[i][1]/54*100*p)+'%';el.querySelector('.val').textContent=Math.round(BR[i][1]*p)});
  up($(n,'#nm'),seg(t,3.5,4));up($(n,'#mil'),seg(t,5.5,6))},{push:.015,chap:4,amb:'rd'});
-clipScene(198,201.5,'intel','THREAT-INTEL RESEARCHER','"Here is where the attacks came from, and what we really know."',{speed:.36});
+clipScene(198,201.5,'intel','THREAT-INTEL RESEARCHER','"Here is where the attacks came from, and what we really know."',{});
 scene(201.5,212,`
 <div class="abs tag" style="left:120px;top:150px;color:${C.am}">WHO DID IT?</div>
 <div class="abs h" id="q" style="left:120px;top:200px;font-size:130px">Unknown.</div>
@@ -181,7 +181,7 @@ scene(201.5,212,`
 
 /* ===== CH6 DEFEND 212-240 ===== */
 chapterCard(212,5,'If you run IIS, do this now');
-clipScene(215,218.5,'sec','SECURITY LEAD · RESPONSE PLAN','"Five steps. Do them today."',{speed:.36,col:C.gr});
+clipScene(215,218.5,'sec','SECURITY LEAD · RESPONSE PLAN','"Five steps. Do them today."',{col:C.gr});
 const FX=[['Patch','Install the Dec 8 .NET Framework update and the Dec 10 IIS fix'],['Hunt','Search web folders for unknown .aspx, .ashx and .q7x files'],['Watch','Flag unusual processes started by w3wp.exe'],['Rotate','Change secrets and keys on any server you suspect'],['Rebuild','Rebuild servers that had a web shell, don\'t just clean them']];
 scene(218.5,240,`
 <div class="abs tag" style="left:120px;top:150px;color:${C.gr}">THE RESPONSE PLAN</div>
@@ -191,7 +191,7 @@ ${FX.map((f,i)=>`<div class="abs card fx" style="left:120px;right:120px;top:${21
 (t,n)=>{n.querySelectorAll('.fx').forEach((el,i)=>slide(el,seg(t,.4+i*1.2,.9+i*1.2)))},{push:.015,chap:5,amb:'gr'});
 
 /* ===== RECAP + END 240-260 ===== */
-clipScene(240,243.5,'pair','THE TEAM','"So what do we take away from this?"',{speed:.3});
+clipScene(240,243.5,'pair','THE TEAM','"So what do we take away from this?"',{});
 const LS=[['Patch day is a race','Attackers started within a day. Have a plan to patch in hours, not weeks.'],['AI makes attacks faster','One agent hit 81 servers overnight. Defenders need automation too.'],['Basics still win','Patching, file monitoring and rebuilds stopped the damage.']];
 scene(243.5,252,`
 <div class="abs tag" style="left:120px;top:150px;color:${C.cy}">3 LESSONS</div>
