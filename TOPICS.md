@@ -14,3 +14,4 @@
 - 2026-12-19: LONG (Arabic, English subs, Haitham Arabic clone): How AI Really Thinks Part 2, how a model learns (data, Arabic scarcity, pre-training, MoE, fine-tuning/RLVR, energy, Abu Dhabi AI campus), hook Jais 3, 6:35 (011, made 2026-12-18, publish 2026-12-19)
 - 2026-12-18: OpenAI Skydive, ChatGPT for Mac sees your screen and clicks/types for you (launched Dec 14 2026), Arabic voice (Haitham Arabic clone), short slot B
 - 2026-12-18: How passkeys work (key pair, challenge signing, phishing resistance, leaked public keys useless; FIDO Passkey Index Oct 2026: 36% of sign-ins), English voice (Haitham English clone) + Arabic subs, short slot C
+- 2026-12-19: LG Energy Solution cyberattack (Dec 6 2026): preemptive network shutdown halted all 15 battery plants in 6 countries, attacker unknown, 10 plants back within two days; Arabic voice (Haitham Arabic clone) + English subs, daily Short task (015-short-lg-battery-plants-attack-ar.mp4)
