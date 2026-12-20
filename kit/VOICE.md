@@ -12,6 +12,17 @@ Arabic pronunciation and wording rules (Haitham, 2026-12-18):
 - Everything written for viewers (on-screen text, subtitles, titles, descriptions, tags): NO diacritics at all (no shadda, no harakat, no tanween marks).
 - Avoid MSA words that mean something else in Gulf/Omani speech. Example: مأجور (hired) sounds like "may God reward you" in Gulf dialect; use مستأجَر / للإيجار / مرتزقة إلكترونيون instead.
 
+## Channel name: say "BYTE Decoded", never "bit" (Haitham, 2026-12-20, mandatory)
+"Byte" rhymes with "bite" / "light" (IPA baɪt). The clone has been saying "bit decoded".
+- Arabic narration: always write it as بَايْتْ دِيكُودِدْ (never بت / بِت / بايت without the alif and ya).
+- English narration: write it as "Bite Decoded" in the text sent to ElevenLabs (on screen it stays "Byte Decoded").
+- Same idea for every English word in a narration: if a word could be misread, spell it the way it sounds
+  (e.g. "data" as "dayta" only if the clone gets it wrong), and in Arabic narration write English terms in
+  Arabic letters as they are said (e.g. فَايَرْوُول for firewall, رَانْسَمْوِير for ransomware, إِيْ آيْ for AI).
+- Check: in the pronunciation check, the phoneme recogniser must show "b a ɪ t" / "b a j t" for Byte,
+  not "b ɪ t". If it is wrong, regenerate only that sentence with the spelling above and check again.
+- Always list "Byte Decoded: checked, says BYTE" in the approval message.
+
 ## Pronunciation check before every approval (Haitham, 2026-12-19, mandatory)
 Haitham wants every Arabic word checked before he sees the video. Do this every time, for every narration paragraph:
 1. Word check: faster-whisper large-v3 (language ar, word_timestamps) on each paragraph WAV. Every word must match the script.
