@@ -10,3 +10,4 @@
 - 2026-12-19 short slot B: OpenAI GPT-Live-1.2, ChatGPT voice now watches your camera/screen live while it talks (Dec 18 2026), English
 - 2026-12-19 short slot C: How the cloud keeps copies of your data (replicas, zones, regions, async replication) and why one Azure Storage bug (Dec 13-14 2026, ~11 h) still hit an airline and databases, Arabic
 - 2026-12-20 long: The 7 outages that broke 2026 (Cloudflare BYOIP, Google Cloud London, Gemini DB hotspot, AWS overheating/Coinbase, GitHub Aug 17, Azure Storage Host Agent, Microsoft 365 lock contention) and the lessons for IT teams, English
+- 2026-12-20 short (daily Short task, 12:38 run): Govee smart-home app flaws, one shared signing key let a researcher reach 37.6M devices and 14.7M emails, fixed server-side (disclosed Dec 17 2026), Arabic
