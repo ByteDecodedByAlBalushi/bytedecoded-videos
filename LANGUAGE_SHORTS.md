@@ -8,3 +8,4 @@
 - 2026-12-19: arabic (018-short-azure-cloud-copies-ar.mp4)
 - 2026-12-20: arabic (020-short-jugged-bank-call-scam-ar.mp4)
 - 2026-12-20: arabic (021-short-govee-one-key-ar.mp4)
+- 2026-12-20: arabic (022-short-postgres-backups-ar.mp4)
