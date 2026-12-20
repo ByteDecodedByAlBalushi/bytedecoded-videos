@@ -23,6 +23,9 @@ Arabic pronunciation and wording rules (Haitham, 2026-12-18):
   not "b ɪ t". If it is wrong, regenerate only that sentence with the spelling above and check again.
 - Always list "Byte Decoded: checked, says BYTE" in the approval message.
 
+## Sign-off (mandatory, 20 Dec 2026)
+Every video ends with a spoken sign-off: the channel name (said BYTE Decoded) + like, share, subscribe, in the video's language. Wording, timing and on-screen buttons: see kit/CONTENT_RULES.md. Check it in the pronunciation check.
+
 ## Pronunciation check before every approval (Haitham, 2026-12-19, mandatory)
 Haitham wants every Arabic word checked before he sees the video. Do this every time, for every narration paragraph:
 1. Word check: faster-whisper large-v3 (language ar, word_timestamps) on each paragraph WAV. Every word must match the script.
