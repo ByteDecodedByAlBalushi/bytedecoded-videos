@@ -12,3 +12,4 @@
 - 2026-12-20 long: The 7 outages that broke 2026 (Cloudflare BYOIP, Google Cloud London, Gemini DB hotspot, AWS overheating/Coinbase, GitHub Aug 17, Azure Storage Host Agent, Microsoft 365 lock contention) and the lessons for IT teams, English
 - 2026-12-20 short (daily Short task, 12:38 run): Govee smart-home app flaws, one shared signing key let a researcher reach 37.6M devices and 14.7M emails, fixed server-side (disclosed Dec 17 2026), Arabic
 - 2026-12-20 short slot A: 'Jugged' live-operator bank vishing kit (urlscan Dec 15 2026): caller + phishing page approved step by step by a human operator, ~40 US/UK banks, steals password + OTP + card PIN, Arabic
+- 2026-12-20 short slot B: Meta Muse Video 2 (Dec 16 2026): 30-second AI video clips with synced sound, extend/edit by keyframe; catch: invisible Content Seal only, fake-video scams, English
