@@ -1,3 +1,3 @@
-next: arabic (series How AI Really Thinks Part 3 stays Arabic; then English)
-last: arabic (011, publishes 2026-12-19)
-history: 006 english, 009 arabic, 011 arabic
+next: english (the How AI Really Thinks series is complete)
+last: arabic (014, published 2026-12-20)
+history: 006 english, 009 arabic, 011 arabic, 014 arabic
