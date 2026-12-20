@@ -28,7 +28,7 @@ presenter, never rushed or robotic. It sits on the end card, after the last stor
 
 Rules
 - Same language as the video's narration. Name said "BYTE Decoded" (see kit/VOICE.md):
-  Arabic narration text بَايْتْ دِيكُودِدْ, English narration text "Bite Decoded".
+  write it in Latin letters exactly as "Byte Decoded" in BOTH Arabic and English narration (tested 20 Dec 2026).
 - Shorts: one short line, about 4-5 s. Long videos: two lines, about 8-10 s, plus the
   comment question just before it.
 - Rotate the wording (use a different variant from the last few videos) so it never
@@ -39,14 +39,14 @@ Rules
 - Run it through the pronunciation check like every other line.
 
 Arabic variants (narration text, full tashkeel)
-1. كَانَ مَعَكُمْ بَايْتْ دِيكُودِدْ. إِذَا أَفَادَكَ الْفِيدْيُو، اضْغَطْ إِعْجَاب، وَشَارِكْهُ مَعَ مَنْ يَهُمُّكَ، وَاشْتَرِكْ فِي الْقَنَاةِ لِيَصِلَكَ كُلُّ جَدِيد.
-2. هٰذَا كَانَ بَايْتْ دِيكُودِدْ. لَا تَنْسَ الْإِعْجَابَ وَالْمُشَارَكَةَ، وَاشْتَرِكْ لِتَفْهَمَ التِّقْنِيَةَ كُلَّ يَوْم.
-3. مَعَكُمْ بَايْتْ دِيكُودِدْ. أَعْجَبَكَ الشَّرْح؟ اضْغَطْ إِعْجَاب، شَارِكْهُ مَعَ أَصْدِقَائِكَ، وَاشْتَرِكْ حَتَّى لَا يَفُوتَكَ الْقَادِم.
+1. كَانَ مَعَكُمْ Byte Decoded. إِذَا أَفَادَكَ الْفِيدْيُو، اضْغَطْ إِعْجَاب، وَشَارِكْهُ مَعَ مَنْ يَهُمُّكَ، وَاشْتَرِكْ فِي الْقَنَاةِ لِيَصِلَكَ كُلُّ جَدِيد.
+2. هٰذَا كَانَ Byte Decoded. لَا تَنْسَ الْإِعْجَابَ وَالْمُشَارَكَةَ، وَاشْتَرِكْ لِتَفْهَمَ التِّقْنِيَةَ كُلَّ يَوْم.
+3. مَعَكُمْ Byte Decoded. أَعْجَبَكَ الشَّرْح؟ اضْغَطْ إِعْجَاب، شَارِكْهُ مَعَ أَصْدِقَائِكَ، وَاشْتَرِكْ حَتَّى لَا يَفُوتَكَ الْقَادِم.
 
 English variants (narration text)
-1. This was Bite Decoded. If this helped, hit like, share it with someone who needs it, and subscribe for a new tech breakdown every day.
-2. You're watching Bite Decoded. Like the video, share it with a friend, and subscribe so you never miss the next one.
-3. That's it from Bite Decoded. If you learned something, give it a like, share it, and subscribe. See you in the next one.
+1. This was Byte Decoded. If this helped, hit like, share it with someone who needs it, and subscribe for a new tech breakdown every day.
+2. You're watching Byte Decoded. Like the video, share it with a friend, and subscribe so you never miss the next one.
+3. That's it from Byte Decoded. If you learned something, give it a like, share it, and subscribe. See you in the next one.
 
 Long videos add a second line, e.g. Arabic: أَخْبِرْنِي فِي التَّعْلِيقَاتِ بِرَأْيِكَ، وَنَلْتَقِي فِي الْفِيدْيُو الْقَادِم.
 English: "Tell me what you think in the comments, and I'll see you in the next video."

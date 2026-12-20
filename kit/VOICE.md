@@ -12,16 +12,20 @@ Arabic pronunciation and wording rules (Haitham, 2026-12-18):
 - Everything written for viewers (on-screen text, subtitles, titles, descriptions, tags): NO diacritics at all (no shadda, no harakat, no tanween marks).
 - Avoid MSA words that mean something else in Gulf/Omani speech. Example: مأجور (hired) sounds like "may God reward you" in Gulf dialect; use مستأجَر / للإيجار / مرتزقة إلكترونيون instead.
 
-## Channel name: say "BYTE Decoded", never "bit" (Haitham, 2026-12-20, mandatory)
-"Byte" rhymes with "bite" / "light" (IPA baɪt). The clone has been saying "bit decoded".
-- Arabic narration: always write it as بَايْتْ دِيكُودِدْ (never بت / بِت / بايت without the alif and ya).
-- English narration: write it as "Bite Decoded" in the text sent to ElevenLabs (on screen it stays "Byte Decoded").
-- Same idea for every English word in a narration: if a word could be misread, spell it the way it sounds
-  (e.g. "data" as "dayta" only if the clone gets it wrong), and in Arabic narration write English terms in
-  Arabic letters as they are said (e.g. فَايَرْوُول for firewall, رَانْسَمْوِير for ransomware, إِيْ آيْ for AI).
-- Check: in the pronunciation check, the phoneme recogniser must show "b a ɪ t" / "b a j t" for Byte,
-  not "b ɪ t". If it is wrong, regenerate only that sentence with the spelling above and check again.
-- Always list "Byte Decoded: checked, says BYTE" in the approval message.
+## Channel name: "Byte Decoded" (Haitham, 20 Dec 2026, mandatory, TESTED)
+Haitham heard "bait", "bit" and "by decode". Tested with both clones and the phoneme recogniser on 20 Dec 2026:
+- Arabic text بَايْتْ دِيكُودِدْ -> "beɪt diːkoːdəd" (sounds like Arabic "bait") WRONG
+- English text "Bite Decoded" -> "baɪd dɪkoːdɪ" (t becomes d, -ed swallowed) WRONG
+- "Bite Dee-coded" inside Arabic -> "bʌɾɪ..." WRONG
+- Latin "Byte Decoded" inside the ARABIC narration (Omani clone) -> "baɪt dɪkoːdɪd" CORRECT
+- "Byte Decoded" in the ENGLISH narration -> "baɪt diːkoːdəd" CORRECT
+RULE: always write the name in Latin letters exactly as "Byte Decoded" in the text sent to ElevenLabs,
+in Arabic and English narration alike. Never write it in Arabic letters and never as "Bite".
+Check: the phoneme recogniser must show "b aɪ t" then "d iː/ɪ k oː d ə/ɪ d" (final d present).
+If not, regenerate only that sentence and check again. Report "Byte Decoded: checked, says BYTE DECODED"
+in the approval message.
+Other English terms inside Arabic narration: keep them in Latin letters too (e.g. "ransomware", "AI"),
+then check them with the phoneme recogniser; only switch to Arabic letters if the Latin version comes out wrong.
 
 ## Sign-off (mandatory, 20 Dec 2026)
 Every video ends with a spoken sign-off: the channel name (said BYTE Decoded) + like, share, subscribe, in the video's language. Wording, timing and on-screen buttons: see kit/CONTENT_RULES.md. Check it in the pronunciation check.
