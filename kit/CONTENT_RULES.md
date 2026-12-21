@@ -50,3 +50,15 @@ English variants (narration text)
 
 Long videos add a second line, e.g. Arabic: أَخْبِرْنِي فِي التَّعْلِيقَاتِ بِرَأْيِكَ، وَنَلْتَقِي فِي الْفِيدْيُو الْقَادِم.
 English: "Tell me what you think in the comments, and I'll see you in the next video."
+
+## Topic choice (Haitham, 21 Dec 2026, mandatory)
+Every topic must be genuinely interesting and current. Pick from:
+- the latest technology and new features people are talking about this week (new phones, apps, gadgets, big product updates);
+- the latest AI: new models, new AI features, how they work, and AI threats (deepfakes, AI scams, prompt injection, AI-powered attacks);
+- cybersecurity attacks and threats: real recent breaches, scams and vulnerabilities, told as a story;
+- surprising, "wow" technology that makes people stop scrolling.
+Test before choosing: would an ordinary viewer stop scrolling for this title? If not, pick another topic.
+Avoid dull, niche or old topics (minor version bumps, internal admin details) unless there is a strong hook.
+
+## Schedule (from 21 Dec 2026)
+1-2 Shorts a day (Short A every day, Short B every other day) and ONE long video a week (Mondays).
