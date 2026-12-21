@@ -14,3 +14,4 @@
 - 2026-12-20 short slot A: 'Jugged' live-operator bank vishing kit (urlscan Dec 15 2026): caller + phishing page approved step by step by a human operator, ~40 US/UK banks, steals password + OTP + card PIN, Arabic
 - 2026-12-20 short slot B: Meta Muse Video 2 (Dec 16 2026): 30-second AI video clips with synced sound, extend/edit by keyframe; catch: invisible Content Seal only, fake-video scams, English
 - 2026-12-20 short slot C: How database backups work (full vs incremental vs WAL/point-in-time) and why PostgreSQL 18.7 (Nov 12 2026) says don't trust old incremental backups, take a new full backup; Arabic
+- 2026-12-21 long: Redis breach full incident story (Dec 13-16 2026): stolen GitHub tokens, 27 secret-dump commits in 15 min across 9 repos, hex trick past log masking, 26 entry-level DB backups (8.4 MB), APT signing key in unprotected build environment; response + lessons for dev/DB teams, Arabic
