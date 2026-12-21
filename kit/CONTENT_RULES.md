@@ -61,4 +61,4 @@ Test before choosing: would an ordinary viewer stop scrolling for this title? If
 Avoid dull, niche or old topics (minor version bumps, internal admin details) unless there is a strong hook.
 
 ## Schedule (from 21 Dec 2026)
-1-2 Shorts a day (Short A every day, Short B every other day) and ONE long video a week (Mondays).
+ONE Short a day (the daily Short task, 12:38 Muscat) and ONE long video a week (Mondays, 10:13 Muscat). No other Short tasks run.
