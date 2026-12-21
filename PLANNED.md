@@ -15,3 +15,4 @@
 - 2026-12-20 short slot B: Meta Muse Video 2 (Dec 16 2026): 30-second AI video clips with synced sound, extend/edit by keyframe; catch: invisible Content Seal only, fake-video scams, English
 - 2026-12-20 short slot C: How database backups work (full vs incremental vs WAL/point-in-time) and why PostgreSQL 18.7 (Nov 12 2026) says don't trust old incremental backups, take a new full backup; Arabic
 - 2026-12-21 long: Redis breach full incident story (Dec 13-16 2026): stolen GitHub tokens, 27 secret-dump commits in 15 min across 9 repos, hex trick past log masking, 26 entry-level DB backups (8.4 MB), APT signing key in unprotected build environment; response + lessons for dev/DB teams, Arabic
+- 2026-12-21 short (daily Short task, 12:38 run): AI chatbot toys pulled by Amazon, Walmart, eBay, Macy's after PIRG tests (guardrails wore down in long chats: knife/match instructions to toys marketed for age 3+); how the toys work and what parents should check, English
