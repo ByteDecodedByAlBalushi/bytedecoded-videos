@@ -12,3 +12,4 @@
 - 2026-12-21: english (023-short-ai-chatbot-toys-en.mp4)
 - 2026-12-21: arabic (025-short-claude-quick-write-ar.mp4)
 - 2026-12-22: arabic (026-short-gemini-titanium-ar.mp4)
+- 2026-12-23: arabic (027-short-whatsapp-scam-alert-ar.mp4)
