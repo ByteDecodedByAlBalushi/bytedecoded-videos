@@ -14,3 +14,4 @@
 - 2026-12-22: arabic (026-short-gemini-titanium-ar.mp4)
 - 2026-12-23: arabic (027-short-whatsapp-scam-alert-ar.mp4)
 - 2026-12-24: english (028-short-ghost-tapping-en.mp4)
+- 2026-12-25: arabic (029-short-whatsapp-post-quantum-ar.mp4)
