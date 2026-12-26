@@ -15,3 +15,4 @@
 - 2026-12-23: arabic (027-short-whatsapp-scam-alert-ar.mp4)
 - 2026-12-24: english (028-short-ghost-tapping-en.mp4)
 - 2026-12-25: arabic (029-short-whatsapp-post-quantum-ar.mp4)
+- 2026-12-26: arabic (030-short-ai-hacking-agents-ar.mp4)
