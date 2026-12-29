@@ -18,3 +18,4 @@
 - 2026-12-26: arabic (030-short-ai-hacking-agents-ar.mp4)
 - 2026-12-27: arabic (031-short-hostile-harbor-ar.mp4)
 - 2026-12-28: english (032-short-claude-saved-logins-en.mp4)
+- 2026-12-29: arabic (034-short-ios-27-3-1-update-ar.mp4)
