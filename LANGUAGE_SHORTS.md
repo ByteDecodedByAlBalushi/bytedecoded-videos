@@ -20,3 +20,4 @@
 - 2026-12-28: english (032-short-claude-saved-logins-en.mp4)
 - 2026-12-29: arabic (034-short-ios-27-3-1-update-ar.mp4)
 - 2026-12-30: arabic (035-short-gemini-code-theft-ar.mp4)
+- 2026-12-31: arabic (036-short-p7-logo-stealer-ar.mp4)
