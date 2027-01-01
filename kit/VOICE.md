@@ -76,3 +76,8 @@ After every ElevenLabs chunk, verify it before building on it:
 - Words the Arabic clone got wrong on 2026-12-19: اِسْتَدْعِ (said "istaj'i"; use شَغِّلْ) and وَالْحَذْفِ after a list (dh swallowed; use وَحَذْفِ الْمَلَفَّاتِ). Doubtful: حَقْنُ الْأَوَامِرِ (m heard as n).
 - Run the check while nothing else heavy runs: medium-model ASR plus 4 render chunks ran out of memory.
 - Do not narrate the check in the video; tell Haitham the result in the approval message.
+
+## Arabic subtitles: base direction (fixed 1 Jan 2027)
+The Ar style in kit/ar.ass must use Encoding -1 (last field), not 178. With 178, libass lays out
+Arabic words left to right, so each subtitle line showed its words in reverse order (tested with a
+coloured-word pixel check on 1 Jan 2027). Encoding -1 makes libass detect RTL and order words correctly.

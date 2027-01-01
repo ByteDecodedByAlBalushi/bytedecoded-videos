@@ -6,7 +6,7 @@ WrapStyle: 2
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Ar,Noto Naskh Arabic,60,&H00FFFFFF,&H00FFFFFF,&H40100905,&H40100905,1,0,0,0,100,100,0,0,3,10,0,2,60,60,12,178
+Style: Ar,Noto Naskh Arabic,60,&H00FFFFFF,&H00FFFFFF,&H40100905,&H40100905,1,0,0,0,100,100,0,0,3,10,0,2,60,60,12,-1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
