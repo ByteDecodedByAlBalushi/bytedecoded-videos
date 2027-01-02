@@ -22,3 +22,4 @@
 - 2026-12-30: arabic (035-short-gemini-code-theft-ar.mp4)
 - 2026-12-31: arabic (036-short-p7-logo-stealer-ar.mp4)
 - 2027-01-01: english (037-short-android-24h-wait-en.mp4)
+- 2027-01-02: arabic (038-short-coinbase-deposit-bug-ar.mp4)
